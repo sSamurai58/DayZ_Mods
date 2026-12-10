@@ -1,66 +1,121 @@
-# TASKS — TLLD
+# TASKS.md — реестр задач TLLD
 
-> Живой бэклог. Статусы: `todo` · `doing` · `done` · `blocked`.  
-> После закрытия задачи — короткая запись в [`MEMORY.md`](./MEMORY.md).  
-> Стандарты: [`dayz-modding-rules.md`](./dayz-modding-rules.md), [`dayz-server-manager-rules.md`](./dayz-server-manager-rules.md).  
-> Архитектура: [`DESIGN.md`](./DESIGN.md).
-
----
-
-## Now
-
-| ID | Статус | Задача | Где |
-|----|--------|--------|-----|
-| T-001 | done | Создать каркас репо: `TLLD_MAIN`, `TLLD_SERVER`, `docs/` | root |
-| T-002 | done | Свод правил моддинга из StarDZ wiki | `docs/dayz-modding-rules.md` |
-| T-003 | done | Свод ops-правил из dayz-server-manager | `docs/dayz-server-manager-rules.md` |
-| T-004 | done | Завести `TASKS.md` / `MEMORY.md` / `DESIGN.md` | `docs/` |
+> Здесь ведём **все** поставленные задачи: открытые, в работе, выполненные, отменённые;  
+> проценты прогресса; историю изменений статусов.  
+> Связано с: [`MEMORY.md`](./MEMORY.md) · [`DESIGN.md`](./DESIGN.md)
 
 ---
 
-## Next
+## Сводка прогресса
 
-| ID | Статус | Задача | Где |
-|----|--------|--------|-----|
-| T-010 | todo | Скелет мода `TLLD_MAIN` (mod.cpp + config.cpp + 5_Mission Hello) | `TLLD_MAIN/` |
-| T-011 | todo | Префикс классов/`CfgPatches`/`Print`: согласовать `TLLD_` | `DESIGN.md` + код |
-| T-012 | todo | Шаблон `server-manager.json` без секретов для `TLLD_SERVER` | `TLLD_SERVER/` |
-| T-013 | todo | Подключить `TLLD_MAIN` как `localMods` в шаблоне сервера | `TLLD_SERVER/` |
-| T-014 | todo | README репозитория: назначение MAIN/SERVER/docs | `README.md` |
+| Метрика | Значение |
+|---------|----------|
+| Всего задач (учёт) | 16 |
+| Выполнено (`done`) | 6 |
+| В работе (`doing`) | 0 |
+| Не выполнено (`todo`) | 10 |
+| Заблокировано (`blocked`) | 0 |
+| Отменено (`cancelled`) | 0 |
+| **Прогресс общий** | **38%** (6/16) |
+| Обновлено | 2026-12-10, Europe/Moscow |
 
----
+### Прогресс по эпикам
 
-## Later
+| Эпик | Done / Total | % |
+|------|--------------:|--:|
+| E0 — Каркас репозитория и docs | 6 / 6 | 100% |
+| E1 — Скелет `TLLD_MAIN` | 0 / 3 | 0% |
+| E2 — Скелет `TLLD_SERVER` | 0 / 3 | 0% |
+| E3 — Core-фичи мода | 0 / 3 | 0% |
+| E4 — Ops mature | 0 / 1 | 0% |
 
-| ID | Статус | Задача | Заметки |
-|----|--------|--------|---------|
-| T-020 | todo | Слои `3_Game` / `4_World` в MAIN | по мере фич |
-| T-021 | todo | RPC router + permissions на сервере | см. modding-rules §7 |
-| T-022 | todo | `$profile:TLLD/` JSON config load/save | LoadFile/SaveFile |
-| T-023 | todo | Hooks `beforeStart` для CE/ServerFiles | server-manager-rules §8 |
-| T-024 | todo | Events: restart + message + backup | CRON |
-| T-025 | todo | Подпись PBO / `.bikey` (private key вне git) | release |
-| T-026 | todo | Своя mission (не править vanilla `dayzOffline.*`) | validate SteamCMD |
-
----
-
-## Blocked
-
-| ID | Статус | Задача | Блокер |
-|----|--------|--------|--------|
-| — | — | — | — |
+> Формула общего %: `done / (todo + doing + done + blocked)` × 100.  
+> `cancelled` в знаменатель не входит.
 
 ---
 
-## Done (архив кратко)
+## Легенда статусов
 
-- T-001…T-003 — каркас и справочники норм (ветка `cursor/add-tlld-folders-49d9`, PR #2).
+| Статус | Значение |
+|--------|----------|
+| `todo` | Поставлена, не начата |
+| `doing` | В работе |
+| `done` | Выполнена |
+| `blocked` | Ждёт внешнего решения / зависимости |
+| `cancelled` | Отменена (причина — в истории) |
+
+Приоритет: `P0` критично · `P1` важно · `P2` желательно · `P3` позже.
 
 ---
 
-## Правила ведения
+## Активные (невыполненные)
 
-1. Одна активная `doing` на человека/агента, если нет явного параллелизма.
-2. Новые задачи — с ID `T-xxx`, без дублей смысла.
-3. Секреты, пароли, Steam Guard, `.biprivatekey` в задачи не писать.
-4. Крупный сдвиг дизайна → сначала правка [`DESIGN.md`](./DESIGN.md), потом код.
+| ID | Эпик | Pri | Статус | % | Задача | Владелец | Обновлено (MSK) |
+|----|------|-----|--------|--:|--------|----------|-----------------|
+| T-010 | E1 | P0 | todo | 0 | Скелет `TLLD_MAIN`: `mod.cpp` + `config.cpp` + Hello `5_Mission` | — | 2026-12-10 |
+| T-011 | E1 | P0 | todo | 0 | Зафиксировать префикс `TLLD_` в DESIGN и применить в коде | — | 2026-12-10 |
+| T-012 | E1 | P1 | todo | 0 | README репозитория: MAIN / SERVER / docs | — | 2026-12-10 |
+| T-020 | E2 | P0 | todo | 0 | Шаблон `server-manager.template.json` без секретов | — | 2026-12-10 |
+| T-021 | E2 | P1 | todo | 0 | README + структура hooks/ServerFiles в `TLLD_SERVER` | — | 2026-12-10 |
+| T-022 | E2 | P1 | todo | 0 | Подключить MAIN как `localMods` в шаблоне сервера | — | 2026-12-10 |
+| T-030 | E3 | P1 | todo | 0 | Manager singleton + `$profile:TLLD/` JSON config | — | 2026-12-10 |
+| T-031 | E3 | P1 | todo | 0 | RPC roundtrip + server-side validate | — | 2026-12-10 |
+| T-032 | E3 | P2 | todo | 0 | Базовый UI panel / HUD (layout + script) | — | 2026-12-10 |
+| T-040 | E4 | P2 | todo | 0 | CRON events: message → restart + backup hook | — | 2026-12-10 |
+
+---
+
+## Выполненные
+
+| ID | Эпик | Pri | % | Задача | Закрыто (MSK) | Результат |
+|----|------|-----|--:|--------|---------------|-----------|
+| T-001 | E0 | P0 | 100 | Создать `TLLD_MAIN` и `TLLD_SERVER` | 2026-12-10 11:32 | Папки + `.gitkeep`, PR #2 |
+| T-002 | E0 | P0 | 100 | Папка `docs/` | 2026-12-10 11:33 | `docs/` в ветке |
+| T-003 | E0 | P0 | 100 | Свод правил моддинга (StarDZ wiki) | 2026-12-10 11:37 | `dayz-modding-rules.md` |
+| T-004 | E0 | P0 | 100 | Свод ops-правил (dayz-server-manager) | 2026-12-10 11:39 | `dayz-server-manager-rules.md` |
+| T-004b | E0 | P1 | 100 | Первичные TASKS / MEMORY / DESIGN | 2026-12-10 11:44 | Три файла созданы |
+| T-005 | E0 | P1 | 100 | Полный регламент TASKS/MEMORY/DESIGN (+ образец дизайна) | 2026-12-10 11:48 | Файлы переписаны по ТЗ |
+
+---
+
+## Отменённые / неактуальные
+
+| ID | Было | Почему отменено | Когда (MSK) |
+|----|------|-----------------|-------------|
+| X-001 | Папки `mpmissions/*/Events` | Пользователь: «Убери все изменения» | 2026-12-10 11:30 |
+| X-002 | PR #1 (Events) как рабочий diff | Net-diff пустой после отката; не мержить | 2026-12-10 11:31 |
+
+---
+
+## Заблокированные
+
+_Нет._
+
+---
+
+## История статусов (хронология)
+
+Записи новые — **сверху**.
+
+| Когда (MSK) | ID | Было → Стало | % | Комментарий |
+|-------------|----|--------------|--:|-------------|
+| 2026-12-10 11:48 | T-005 | doing → done | 100 | Полные TASKS/MEMORY + DESIGN sample |
+| 2026-12-10 11:45 | T-005 | todo → doing | 80 | Регламент ведения трёх файлов по ТЗ пользователя |
+| 2026-12-10 11:44 | T-004b | doing → done | 100 | Первичные TASKS/MEMORY/DESIGN залиты в PR #2 |
+| 2026-12-10 11:44 | T-004b | todo → doing | 50 | Создание трёх файлов |
+| 2026-12-10 11:39 | T-004 | doing → done | 100 | `dayz-server-manager-rules.md` |
+| 2026-12-10 11:37 | T-003 | doing → done | 100 | `dayz-modding-rules.md` |
+| 2026-12-10 11:33 | T-002 | todo → done | 100 | `docs/` |
+| 2026-12-10 11:32 | T-001 | todo → done | 100 | `TLLD_*` |
+| 2026-12-10 11:30 | X-001 | doing → cancelled | — | Откат Events |
+| 2026-12-08 14:36 | X-001 | todo → doing | 50 | Создание Events (позже отменено) |
+
+---
+
+## Правила ведения этого файла
+
+1. Каждая новая задача получает ID (`T-xxx` или `X-xxx` для отменённых исторических).
+2. Любая смена статуса → строка в **Истории статусов** + при необходимости запись в [`MEMORY.md`](./MEMORY.md).
+3. Обновлять **Сводку прогресса** и % эпиков при каждом закрытии/добавлении.
+4. Не писать сюда секреты, пароли, Steam Guard, private keys.
+5. Дизайн-решения (цвета, шрифты, UX) — в [`DESIGN.md`](./DESIGN.md), не дублировать здесь длинно.
