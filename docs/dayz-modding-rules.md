@@ -6,6 +6,10 @@
 > 2800+ vanilla-скриптов и 15 официальных семплов Bohemia).
 >
 > Код и идентификаторы **не переводятся**. Термины движка остаются на английском.
+>
+> Ops / серверный контур (установка, моды, events, hooks, Web UI):  
+> [`dayz-server-manager-rules.md`](./dayz-server-manager-rules.md)
+> ([mr-guard/dayz-server-manager](https://github.com/mr-guard/dayz-server-manager)).
 
 ---
 
@@ -728,5 +732,6 @@ Vector: `Distance`, `DistanceSq`, `Direction`, `Dot`, `Normalized`.
 4. Новые классы/RPC/патчи — с префиксом проекта (`TLLD_` или согласованный).
 5. Любой override vanilla — с `super` и минимальным вмешательством.
 6. Не коммитить `.biprivatekey`, секреты, перепакованные чужие PBO.
+7. Серверную установку, Workshop/local моды, рестарты и CE-правки через менеджер вести по [`dayz-server-manager-rules.md`](./dayz-server-manager-rules.md).
 
 *Документ составлен по материалам StarDZ DayZ Modding Wiki. При расхождении с актуальной версией вики приоритет у проверенного поведения движка / vanilla scripts.*
